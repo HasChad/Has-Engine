@@ -1,0 +1,21 @@
+.{
+    .name = .has_engine,
+    .version = "0.0.1",
+    .fingerprint = 0xc48a0d1642b17d08, // Changing this has security and trust implications.
+    .minimum_zig_version = "0.17.1",
+    .dependencies = .{
+        .sokol = .{
+            .url = "git+https://github.com/floooh/sokol-zig.git#4e943b2fbd5bb3fea3aa7a789825e2ad0a398e45",
+            .hash = "sokol-0.1.0-pb1HKwcNRACVCbiz29qj--NL4TbGMajgmUPzF0yP3O7T",
+        },
+        .zigimg = .{
+            .url = "git+https://github.com/zigimg/zigimg.git#7bc6e14b9af263ba28b6ff9cc02c1bc456363bd3",
+            .hash = "zigimg-0.1.0-8_eo2k2sGAA2W-wzlu9NVeIXOhzDrOde9ZiRoHsv15FN",
+        },
+    },
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+        "src",
+    },
+}
