@@ -85,4 +85,18 @@ pub const BitmapFont = struct {
         sgl.end();
         sgl.disableTexture();
     }
+
+    pub fn draw_with_shadow(
+        self: *const BitmapFont,
+        comptime text: []const u8,
+        args: anytype,
+        x: f32,
+        y: f32,
+        scale: f32,
+        color: Color,
+        shadow_color: Color,
+    ) void {
+        self.draw(text, args, x + scale, y + scale, scale, shadow_color);
+        self.draw(text, args, x, y, scale, color);
+    }
 };

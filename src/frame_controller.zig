@@ -31,7 +31,8 @@ pub fn update(engine: *Engine, game: *const GameState) void {
 
 pub fn render(engine: *Engine, game: *const GameState) void {
     _ = game;
-    engine.clearBackground(getRainbow(engine.time));
+    // engine.clearBackground(getRainbow(engine.time));
+    engine.clearBackground(Color.black.toSg());
 
     sg.beginPass(.{ .action = engine.pass_action, .swapchain = sglue.swapchain() });
 
@@ -42,11 +43,10 @@ pub fn render(engine: *Engine, game: *const GameState) void {
 
     //--- Start Draw ----
 
-    engine.font.draw("FPS: {d:.0}", .{engine.getFPS()}, 5, 5, 1, Color.black);
-    engine.font.draw("Hello Engine", .{}, 5, 30, 1, Color.black);
-    engine.font.draw("0123456789", .{}, 5, 60, 1, Color.black);
-    engine.font.draw("ABCDEFGHIJKLMNOPQRSTUVWXYZ", .{}, 5, 75, 1, Color.black);
-    engine.font.draw("!@#$%^&*()-_=+[]\\,./<>?", .{}, 5, 90, 1, Color.black);
+    engine.font.draw("FPS: {d:.0}", .{engine.getFPS()}, 5, 5, 1, Color.white);
+
+    engine.font.draw("Hello Engine", .{}, 5, 30, 2, Color.white);
+    engine.font.draw_with_shadow("Hello Engine", .{}, 5, 60, 2, Color.white, Color.gray);
 
     sgl.draw();
 

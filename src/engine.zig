@@ -108,4 +108,5 @@ pub const Color = struct {
     pub const green: Color = .init(0, 255, 0);
     pub const blue: Color = .init(0, 0, 255);
     pub const yellow: Color = .init(255, 255, 0);
+    pub const gray: Color = .init(150, 150, 150);
 };
