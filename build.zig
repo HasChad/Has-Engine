@@ -4,7 +4,7 @@ pub fn build(b: *std.Build) void {
     const target = b.standardTargetOptions(.{});
     const optimize = b.standardOptimizeOption(.{});
 
-    const dep_sokol = b.dependency("sokol", .{
+    const sokol_dep = b.dependency("sokol", .{
         .target = target,
         .optimize = optimize,
     });
@@ -21,10 +21,21 @@ pub fn build(b: *std.Build) void {
             .target = target,
             .optimize = optimize,
             .imports = &.{
-                .{ .name = "sokol", .module = dep_sokol.module("sokol") },
+                .{ .name = "sokol", .module = sokol_dep.module("sokol") },
             },
         }),
     });
+
+    const engine_mod = b.createModule(.{
+        .root_source_file = b.path("src/engine/root.zig"),
+        .target = target,
+        .optimize = optimize,
+    });
+
+    engine_mod.addImport("sokol", sokol_dep.module("sokol"));
+    engine_mod.addImport("zigimg", zigimg_dep.module("zigimg"));
+
+    exe.root_module.addImport("engine", engine_mod);
 
     exe.root_module.addImport("zigimg", zigimg_dep.module("zigimg"));
 

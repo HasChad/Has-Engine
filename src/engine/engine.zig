@@ -109,4 +109,14 @@ pub const Color = struct {
     pub const blue: Color = .init(0, 0, 255);
     pub const yellow: Color = .init(255, 255, 0);
     pub const gray: Color = .init(150, 150, 150);
+
+    pub fn rainbow(t: f32) Color {
+        const tau = 2.0 * std.math.pi;
+        return .{
+            .r = @intFromFloat((0.5 + 0.5 * std.math.sin(t)) * 255.0),
+            .g = @intFromFloat((0.5 + 0.5 * std.math.sin(t + 0.33 * tau)) * 255.0),
+            .b = @intFromFloat((0.5 + 0.5 * std.math.sin(t + 0.66 * tau)) * 255.0),
+            .a = 255,
+        };
+    }
 };

@@ -9,29 +9,21 @@ const event_ctrl = @import("event_controller.zig");
 
 const Engine = @import("engine.zig").Engine;
 const Color = @import("engine.zig").Color;
-const GameState = @import("game_state.zig").GameState;
 
-fn getRainbow(t: f32) sg.Color {
-    const tau = 2.0 * std.math.pi;
-    return .{
-        .r = 0.5 + 0.5 * std.math.sin(t),
-        .g = 0.5 + 0.5 * std.math.sin(t + 0.33 * tau),
-        .b = 0.5 + 0.5 * std.math.sin(t + 0.66 * tau),
-        .a = 1.0,
-    };
-}
-
-pub fn update(engine: *Engine, game: *const GameState) void {
+pub fn update(
+    engine: *Engine,
+    // game: *const GameState,
+) void {
     _ = engine;
-    _ = game;
     const input = event_ctrl.get();
 
     if (input.isKeyPressed(.Q)) sapp.requestQuit();
 }
 
-pub fn render(engine: *Engine, game: *const GameState) void {
-    _ = game;
-    // engine.clearBackground(getRainbow(engine.time));
+pub fn render(
+    engine: *Engine,
+    // game: *const GameState,
+) void {
     engine.clearBackground(Color.black.toSg());
 
     sg.beginPass(.{ .action = engine.pass_action, .swapchain = sglue.swapchain() });
@@ -47,6 +39,9 @@ pub fn render(engine: *Engine, game: *const GameState) void {
 
     engine.font.draw("Hello Engine", .{}, 5, 30, 2, Color.white);
     engine.font.draw_with_shadow("Hello Engine", .{}, 5, 60, 2, Color.white, Color.gray);
+    engine.font.draw_with_shadow("A", .{}, 5, 100, 5, Color.white, Color.rainbow(engine.time));
+    engine.font.draw_waving("Helloooooooo Engineeee", .{}, 5, 200, 2, Color.white, 15, 10.0, engine.time);
+    engine.font.draw_waving_with_shadow("Helloooooooo Engineeee", .{}, 5, 250, 2, Color.white, Color.rainbow(engine.time), 10, 5.0, engine.time);
 
     sgl.draw();
 
