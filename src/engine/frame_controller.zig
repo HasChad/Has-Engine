@@ -8,7 +8,7 @@ const sgl = sokol.gl;
 const event_ctrl = @import("event_controller.zig");
 
 const Engine = @import("engine.zig").Engine;
-const Color = @import("engine.zig").Color;
+const Color = @import("colors.zig").Color;
 
 pub fn update(
     engine: *Engine,

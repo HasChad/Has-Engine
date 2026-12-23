@@ -4,7 +4,7 @@ const zigimg = @import("zigimg");
 const sg = sokol.gfx;
 const sgl = sokol.gl;
 
-const Color = @import("engine.zig").Color;
+const Color = @import("colors.zig").Color;
 
 const png_bytes = @embedFile("assets/ibm_vga_9x16.png");
 
