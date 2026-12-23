@@ -7,7 +7,6 @@ const slog = sokol.log;
 const sgl = sokol.gl;
 
 const event_ctrl = @import("event_controller.zig");
-
 const BitmapFont = @import("bitmap_font.zig").BitmapFont;
 
 pub const Engine = struct {

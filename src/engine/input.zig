@@ -13,6 +13,7 @@ pub const Input = struct {
     mouse_pressed: [3]bool = @splat(false),
     mouse_released: [3]bool = @splat(false),
     scroll: f32 = 0,
+
     // Keyboard Input
     key_down: [512]bool = @splat(false),
     key_pressed: [512]bool = @splat(false),

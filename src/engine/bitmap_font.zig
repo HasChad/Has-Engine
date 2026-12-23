@@ -6,7 +6,10 @@ const sgl = sokol.gl;
 
 const Color = @import("colors.zig").Color;
 
-const png_bytes = @embedFile("assets/ibm_vga_9x16.png");
+const font_clm = 16;
+const font_row = 6;
+
+const png_bytes = @embedFile("fonts/ibm_vga_9x16.png");
 
 pub const BitmapFont = struct {
     image: sg.Image,
@@ -40,8 +43,8 @@ pub const BitmapFont = struct {
             .image = gpu_img,
             .view = view,
             .sampler = smp,
-            .cell_w = @intCast(img.width / 16),
-            .cell_h = @intCast(img.height / 6),
+            .cell_w = @intCast(img.width / font_clm),
+            .cell_h = @intCast(img.height / font_row),
         };
     }
 
@@ -91,8 +94,8 @@ pub const BitmapFont = struct {
         wave_speed: f32,
         time: f32,
     ) void {
-        const du: f32 = 1.0 / 16.0;
-        const dv: f32 = 1.0 / 6.0;
+        const du: f32 = 1.0 / @as(f32, @floatFromInt(font_clm));
+        const dv: f32 = 1.0 / @as(f32, @floatFromInt(font_row));
         const w: f32 = @as(f32, @floatFromInt(self.cell_w)) * scale;
         const h: f32 = @as(f32, @floatFromInt(self.cell_h)) * scale;
 
