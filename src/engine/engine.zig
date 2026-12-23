@@ -61,10 +61,20 @@ pub const Engine = struct {
     pub fn beginFrame(self: *Engine) void {
         self.delta_time = @floatCast(sapp.frameDuration());
         self.time += self.delta_time;
+
+        sg.beginPass(.{ .action = self.pass_action, .swapchain = sglue.swapchain() });
+        sgl.defaults();
+        sgl.loadPipeline(self.pip);
+        sgl.matrixModeProjection();
+        sgl.ortho(0, sapp.widthf(), sapp.heightf(), 0, -1, 1);
     }
 
     pub fn endFrame(self: *Engine) void {
         _ = self;
+
+        sgl.draw();
+        sg.endPass();
+        sg.commit();
 
         event_ctrl.endFrame();
     }

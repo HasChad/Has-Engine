@@ -27,11 +27,22 @@ pub const Color = struct {
 
     pub const white: Color = .{};
     pub const black: Color = .init(0, 0, 0);
+    pub const gray: Color = .init(128, 128, 128);
+    pub const dark_gray: Color = .init(169, 169, 169);
     pub const red: Color = .init(255, 0, 0);
+    pub const dark_red: Color = .init(139, 0, 0);
     pub const green: Color = .init(0, 255, 0);
+    pub const dark_green: Color = .init(0, 139, 0);
     pub const blue: Color = .init(0, 0, 255);
+    pub const dark_blue: Color = .init(0, 0, 139);
     pub const yellow: Color = .init(255, 255, 0);
-    pub const gray: Color = .init(150, 150, 150);
+    pub const purple: Color = .init(128, 0, 128);
+    pub const orange: Color = .init(255, 165, 0);
+    pub const dark_orange: Color = .init(255, 140, 0);
+    pub const magenta: Color = .init(255, 0, 255);
+    pub const dark_magenta: Color = .init(139, 0, 139);
+    pub const cyan: Color = .init(0, 255, 255);
+    pub const dark_cyan: Color = .init(0, 139, 139);
 
     pub fn rainbow(t: f32) Color {
         const tau = 2.0 * std.math.pi;
