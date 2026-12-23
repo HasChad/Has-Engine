@@ -70,8 +70,19 @@ pub const Engine = struct {
     }
 
     pub fn getFPS(self: *const Engine) f32 {
-        if (self.delta_time <= 0) return 0;
-        return 1.0 / self.delta_time;
+        const S = struct {
+            var time: f32 = 0;
+            var frames: f32 = 0;
+            var shown: f32 = 0;
+        };
+        S.time += self.delta_time;
+        S.frames += 1;
+        if (S.time >= 0.5) {
+            S.shown = S.frames / S.time;
+            S.time = 0;
+            S.frames = 0;
+        }
+        return S.shown;
     }
 
     pub fn clearBackground(self: *Engine, color: sg.Color) void {

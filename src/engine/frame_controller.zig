@@ -35,13 +35,20 @@ pub fn render(
 
     //--- Start Draw ----
 
-    engine.font.draw("FPS: {d:.0}", .{engine.getFPS()}, 5, 5, 1, Color.white);
+    var buf: [32]u8 = undefined;
+    const fps_text = std.fmt.bufPrint(&buf, "FPS: {d:.0}", .{engine.getFPS()}) catch "FPS: ?";
 
-    engine.font.draw("Hello Engine", .{}, 5, 30, 2, Color.white);
-    engine.font.draw_with_shadow("Hello Engine", .{}, 5, 60, 2, Color.white, Color.gray);
-    engine.font.draw_with_shadow("A", .{}, 5, 100, 5, Color.white, Color.rainbow(engine.time));
-    engine.font.draw_waving("Helloooooooo Engineeee", .{}, 5, 200, 2, Color.white, 15, 10.0, engine.time);
-    engine.font.draw_waving_with_shadow("Helloooooooo Engineeee", .{}, 5, 250, 2, Color.white, Color.rainbow(engine.time), 10, 5.0, engine.time);
+    engine.font.draw(fps_text, 5, 5, 1, Color.white);
+
+    engine.font.draw("Hello Engine", 5, 30, 2, Color.white);
+    const t_width = engine.font.measure("Hello Engine", 2)[0];
+    engine.font.draw("Hello Engine", 5 + t_width, 30, 2, Color.white);
+
+    engine.font.draw_with_shadow("Hello Engine", 5, 60, 2, Color.white, Color.gray);
+    engine.font.draw_with_shadow("A", 5, 100, 5, Color.white, Color.rainbow(engine.time));
+
+    engine.font.draw_waving("Helloooooooo Engineeee", 5, 200, 2, Color.white, 15, 10.0, engine.time);
+    engine.font.draw_waving_with_shadow("Helloooooooo Engineeee", 5, 250, 2, Color.white, Color.rainbow(engine.time), 10, 5.0, engine.time);
 
     sgl.draw();
 

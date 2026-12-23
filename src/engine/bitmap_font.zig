@@ -45,70 +45,49 @@ pub const BitmapFont = struct {
         };
     }
 
+    pub fn measure(
+        self: *const BitmapFont,
+        text: []const u8,
+        scale: f32,
+    ) struct { f32, f32 } {
+        const w: f32 = @as(f32, @floatFromInt(self.cell_w)) * scale;
+        const h: f32 = @as(f32, @floatFromInt(self.cell_h)) * scale;
+
+        return .{ @as(f32, @floatFromInt(text.len)) * w, h };
+    }
+
     pub fn draw(
         self: *const BitmapFont,
-        comptime text: []const u8,
-        args: anytype,
+        text: []const u8,
         x: f32,
         y: f32,
         scale: f32,
         color: Color,
     ) void {
-        const du: f32 = 1.0 / 16.0;
-        const dv: f32 = 1.0 / 6.0;
-        const w: f32 = @as(f32, @floatFromInt(self.cell_w)) * scale;
-        const h: f32 = @as(f32, @floatFromInt(self.cell_h)) * scale;
-
-        sgl.enableTexture();
-        sgl.texture(self.view, self.sampler);
-        sgl.c3b(color.r, color.g, color.b);
-        sgl.beginQuads();
-
-        var buf: [256]u8 = undefined;
-        const formatted_text = std.fmt.bufPrint(&buf, text, args) catch return;
-
-        var cx = x;
-        for (formatted_text) |c| {
-            if (c >= 32 and c <= 126) {
-                const idx: u32 = c - 32;
-                const u_left = @as(f32, @floatFromInt(idx % 16)) * du;
-                const v_top = @as(f32, @floatFromInt(idx / 16)) * dv;
-
-                sgl.v2fT2f(cx, y, u_left, v_top);
-                sgl.v2fT2f(cx + w, y, u_left + du, v_top);
-                sgl.v2fT2f(cx + w, y + h, u_left + du, v_top + dv);
-                sgl.v2fT2f(cx, y + h, u_left, v_top + dv);
-            }
-            cx += w;
-        }
-
-        sgl.end();
-        sgl.disableTexture();
+        self.draw_waving(text, x, y, scale, color, 0, 0, 0);
     }
 
     pub fn draw_with_shadow(
         self: *const BitmapFont,
-        comptime text: []const u8,
-        args: anytype,
+        text: []const u8,
         x: f32,
         y: f32,
         scale: f32,
         color: Color,
         shadow_color: Color,
     ) void {
-        self.draw(text, args, x + scale, y + scale, scale, shadow_color);
-        self.draw(text, args, x, y, scale, color);
+        self.draw(text, x + scale, y + scale, scale, shadow_color);
+        self.draw(text, x, y, scale, color);
     }
 
     pub fn draw_waving(
         self: *const BitmapFont,
-        comptime text: []const u8,
-        args: anytype,
+        text: []const u8,
         x: f32,
         y: f32,
         scale: f32,
         color: Color,
-        wave_heigh: f32,
+        wave_height: f32,
         wave_speed: f32,
         time: f32,
     ) void {
@@ -122,18 +101,15 @@ pub const BitmapFont = struct {
         sgl.c3b(color.r, color.g, color.b);
         sgl.beginQuads();
 
-        var buf: [256]u8 = undefined;
-        const formatted_text = std.fmt.bufPrint(&buf, text, args) catch return;
-
         var cx = x;
-        for (formatted_text, 0..) |c, i| {
+        for (text, 0..) |c, i| {
             if (c >= 32 and c <= 126) {
                 const idx: u32 = c - 32;
                 const u_left = @as(f32, @floatFromInt(idx % 16)) * du;
                 const v_top = @as(f32, @floatFromInt(idx / 16)) * dv;
 
                 const difference = @as(f32, @floatFromInt(i));
-                const height = (0.5 + 0.5 * std.math.sin(time * wave_speed + difference)) * wave_heigh;
+                const height = (0.5 + 0.5 * std.math.sin(time * wave_speed + difference)) * wave_height;
 
                 sgl.v2fT2f(cx, y - height, u_left, v_top);
                 sgl.v2fT2f(cx + w, y - height, u_left + du, v_top);
@@ -149,18 +125,17 @@ pub const BitmapFont = struct {
 
     pub fn draw_waving_with_shadow(
         self: *const BitmapFont,
-        comptime text: []const u8,
-        args: anytype,
+        text: []const u8,
         x: f32,
         y: f32,
         scale: f32,
         color: Color,
         shadow_color: Color,
-        wave_heigh: f32,
+        wave_height: f32,
         wave_speed: f32,
         time: f32,
     ) void {
-        self.draw_waving(text, args, x + scale, y + scale, scale, shadow_color, wave_heigh, wave_speed, time);
-        self.draw_waving(text, args, x, y, scale, color, wave_heigh, wave_speed, time);
+        self.draw_waving(text, x + scale, y + scale, scale, shadow_color, wave_height, wave_speed, time);
+        self.draw_waving(text, x, y, scale, color, wave_height, wave_speed, time);
     }
 };
